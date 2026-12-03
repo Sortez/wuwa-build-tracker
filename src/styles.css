@@ -691,6 +691,23 @@ button:active:not(:disabled) {
   padding: 0;
 }
 
+.element-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  background: var(--el-color);
+  -webkit-mask: var(--el-icon) center / contain no-repeat;
+  mask: var(--el-icon) center / contain no-repeat;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+.el-pill-orb:hover .element-icon,
+.el-pill-orb.active .element-icon {
+  opacity: 1;
+}
+
 .el-pill:hover {
   border-color: var(--border-strong);
   color: var(--text);

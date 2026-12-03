@@ -3,6 +3,7 @@ import { characters } from '../data';
 import { elementClass, rarityClass, stars } from '../lib/format';
 import type { ElementName, WeaponTypeName } from '../types';
 import CharacterAvatar from './CharacterAvatar';
+import ElementIcon from './ElementIcon';
 import CharacterKitSection from './CharacterKitSection';
 import CharacterStage from './CharacterStage';
 
@@ -151,7 +152,7 @@ export default function CharactersIndexView({ onOpenBuild }: Props) {
                   setElement((current) => (current === option ? 'all' : option))
                 }
               >
-                <span className={`element-dot ${elementClass(option)}`} />
+                <ElementIcon element={option} />
               </button>
             ))}
           </div>

@@ -4,6 +4,7 @@ import { elementClass } from '../lib/format';
 import { useApp } from '../state';
 import type { ElementName } from '../types';
 import CharacterAvatar from './CharacterAvatar';
+import ElementIcon from './ElementIcon';
 import OwnedToggle from './OwnedToggle';
 
 type OwnedFilter = 'all' | 'owned' | 'missing';
@@ -138,7 +139,7 @@ export default function Roster({ selectedId, onSelect }: Props) {
                 setElement((current) => (current === option ? 'all' : option))
               }
             >
-              <span className={`element-dot ${elementClass(option)}`} />
+              <ElementIcon element={option} />
             </button>
           ))}
         </div>
