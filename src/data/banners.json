@@ -1,31 +1,30 @@
 {
-  "_note": "Current Convene banners. Lineup (Lily, Qiuyuan, Sigrika + their weapons, Starpath Reverbs II selector with Camellya/Roccia/Phoebe/Brant) confirmed by the user, Nov 2026 / Version 3.8 Phase I. Banner names, dates and 4-star rate-ups from Kuro's Phase I convene notice as reported by speedyninja.co (12 Nov 2026). Dates are in server time; 'end' is the last day the banner is open. Replace this whole file each phase, and add full-body art for new characters to public/banners/<id>.webp (encore.moe RolePortrait). characterIds / weaponId / fourStar*Ids must match ids in characters.json / weapons.json.",
+  "_note": "Current Convene banners. Lineup (Yangyang: Xuanling, Suisui, Hiyuki reruns + their weapons, Starpath Reverbs II selector with Camellya/Roccia/Phoebe/Brant still running) confirmed by the user, Dec 2026 / Version 3.8 Phase II. Banner names, dates and 4-star rate-ups from Kuro's Phase II convene notice as reported by timesaver.gg and game8 (2-3 Dec 2026). Dates are in server time; 'end' is the last day the banner is open. Replace this whole file each phase, and add full-body art for new characters to public/banners/<id>.webp (encore.moe RolePortrait). characterIds / weaponId / fourStar*Ids must match ids in characters.json / weapons.json.",
   "version": "3.8",
-  "phase": "Phase I",
-  "start": "2026-11-12",
-  "end": "2026-12-03",
-  "endTime": "09:59 server time",
-  "fourStarCharacterIds": ["youhu", "aalto", "yangyang"],
-  "fourStarWeaponIds": ["cadenza", "celestial_spiral", "comet_flare"],
+  "phase": "Phase II",
+  "start": "2026-12-03",
+  "end": "2026-12-21",
+  "endTime": "11:59 server time",
+  "fourStarCharacterIds": ["danjin", "baizhi", "yuanwu"],
+  "fourStarWeaponIds": ["commando_of_conviction", "variation", "hollow_mirage"],
   "banners": [
     {
-      "id": "bloom-of-yesterdays-dreamsoil",
-      "name": "Bloom of Yesterday's Dreamsoil",
-      "characterIds": ["lily"],
-      "weaponId": "lullaby",
-      "isNew": true
+      "id": "voices-on-azure-feathers",
+      "name": "Voices on Azure Feathers",
+      "characterIds": ["yangyang_xuanling"],
+      "weaponId": "azure_oath"
     },
     {
-      "id": "wanderer-knows-no-far-and-near",
-      "name": "Wanderer Knows No Far and Near",
-      "characterIds": ["qiuyuan"],
-      "weaponId": "emerald_sentence"
+      "id": "blessings-from-dewy-winds",
+      "name": "Blessings From Dewy Winds",
+      "characterIds": ["suisui"],
+      "weaponId": "firstlight_s_herald"
     },
     {
-      "id": "when-the-runes-glitter",
-      "name": "When the Runes Glitter",
-      "characterIds": ["sigrika"],
-      "weaponId": "solsworn_ciphers"
+      "id": "thousand-futures-mirrored-in-snow",
+      "name": "Thousand Futures Mirrored in Snow",
+      "characterIds": ["hiyuki"],
+      "weaponId": "frostburn"
     },
     {
       "id": "starpath-reverbs-ii",
