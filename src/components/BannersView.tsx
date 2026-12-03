@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { bannerPhase, charactersById, weaponsById } from '../data';
+import { charactersById, weaponsById } from '../data';
+import { useBannerPhase } from '../lib/bannerPhase';
 import { elementClass } from '../lib/format';
 import type { Banner, Character } from '../types';
 import CharacterAvatar from './CharacterAvatar';
@@ -162,7 +163,7 @@ function SelectorBanner({
 }
 
 export default function BannersView({ onOpenBuild }: Props) {
-  const phase = bannerPhase;
+  const phase = useBannerPhase();
   const fourStars = resolve(phase.fourStarCharacterIds);
   const fourStarWeapons = phase.fourStarWeaponIds
     .map((id) => weaponsById.get(id))

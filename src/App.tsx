@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { version } from '../package.json';
-import { bannerPhase, characters, weapons } from './data';
+import { characters, weapons } from './data';
+import { useBannerPhase } from './lib/bannerPhase';
 import { elementClass } from './lib/format';
 import { AppProvider, useApp } from './state';
 import BackupControls from './components/BackupControls';
@@ -53,6 +54,7 @@ function OrbitalMark() {
 
 function Shell() {
   const { resetAll, ownedIds, state } = useApp();
+  const phase = useBannerPhase();
   const [tab, setTab] = useState<Tab>('roster');
   const [selectedId, setSelectedId] = useState(characters[0]?.id ?? '');
 
@@ -194,7 +196,7 @@ function Shell() {
               />
             </svg>
             <span>Banners</span>
-            <span className="tab-pill">{bannerPhase.version}</span>
+            <span className="tab-pill">{phase.version}</span>
           </button>
         </nav>
 
