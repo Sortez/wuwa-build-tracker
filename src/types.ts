@@ -243,8 +243,18 @@ export interface CharacterProgress {
   autoFilled?: boolean;
 }
 
+/** A lineup the user is working towards (Teams in Progress tab). */
+export interface GoalTeam {
+  id: string;
+  name: string;
+  characterIds: string[];
+  /** Recommended team this goal was created from, if any. */
+  sourceTeamId?: string;
+}
+
 export interface AppState {
   version: number;
   characters: Record<string, CharacterProgress>;
   myTeams: Team[];
+  goalTeams: GoalTeam[];
 }

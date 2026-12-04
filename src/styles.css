@@ -3539,3 +3539,134 @@ button.banner-four-star:hover {
     min-height: 100%;
   }
 }
+
+/* Teams in Progress */
+.focus-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+  gap: 12px;
+}
+
+.focus-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 15px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-highlight);
+}
+
+.focus-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.focus-card-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.focus-kicker {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.focus-card-title h3 {
+  margin: 0;
+  font-family: var(--font-hero);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.focus-teams {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.focus-team {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(9, 7, 16, 0.35);
+}
+
+.focus-team-head,
+.focus-team-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.focus-team .team-roster {
+  gap: 6px;
+}
+
+.focus-team .ghost-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.on-banner-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  color: var(--success);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.goal-meter {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.goal-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 240ms ease;
+}
+
+.goal-missing {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.goal-missing li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pick-chip-missing .avatar {
+  filter: grayscale(1) brightness(0.6);
+}

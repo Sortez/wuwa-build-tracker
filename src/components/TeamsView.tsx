@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { characters, charactersById, recommendedTeams } from '../data';
+import { recommendedTeams } from '../data';
 import type { RecommendedTeam, Team, TeamMode } from '../types';
 import { useApp } from '../state';
-import CharacterAvatar from './CharacterAvatar';
+import TeamComposer from './TeamComposer';
 import {
-  MAX_TEAM_SIZE,
   MODE_META,
   ModeIcon,
   ReadyBadge,
@@ -101,8 +100,6 @@ function TeamCard({
 
 export default function TeamsView() {
   const { state, ownedIds, addTeam, removeTeam, setTeamMode } = useApp();
-  const [name, setName] = useState('');
-  const [members, setMembers] = useState<string[]>([]);
   const [mode, setMode] = useState<TeamMode>('tower');
   const [recommendedMode, setRecommendedMode] = useState<TeamMode>('tower');
   const [onlyReady, setOnlyReady] = useState(false);
@@ -114,28 +111,15 @@ export default function TeamsView() {
     (team) => !showOnlyReady || isReady(team),
   );
 
-  const toggleMember = (id: string) => {
-    setMembers((current) => {
-      if (current.includes(id)) {
-        return current.filter((member) => member !== id);
-      }
-      if (current.length >= MAX_TEAM_SIZE) return current;
-      return [...current, id];
-    });
-  };
-
-  const submit = () => {
-    if (!name.trim() || members.length === 0) return;
+  const submit = (name: string, characterIds: string[]) => {
     const team: Team = {
       id: `custom-${Date.now()}`,
-      name: name.trim(),
-      characterIds: members,
+      name,
+      characterIds,
       note: 'Custom team',
       mode,
     };
     addTeam(team);
-    setName('');
-    setMembers([]);
     setMode('tower');
   };
 
@@ -236,90 +220,17 @@ export default function TeamsView() {
           </div>
         )}
 
-        <div className="team-builder">
-          <div className="team-builder-head">
-            <h4 className="section-subtitle">Team composer</h4>
-            <div className="builder-slots" aria-label="Selected team slots">
-              {Array.from({ length: MAX_TEAM_SIZE }).map((_, slotIndex) => {
-                const memberId = members[slotIndex];
-                const member = memberId ? charactersById.get(memberId) : null;
-                if (!member) {
-                  return (
-                    <span
-                      key={slotIndex}
-                      className="builder-slot-empty"
-                      title={`Empty slot ${slotIndex + 1}`}
-                    >
-                      +{slotIndex + 1}
-                    </span>
-                  );
-                }
-                return (
-                  <button
-                    key={member.id}
-                    type="button"
-                    className="builder-slot-filled"
-                    title={`Remove ${member.name}`}
-                    onClick={() => toggleMember(member.id)}
-                  >
-                    <CharacterAvatar character={member} size="sm" />
-                    <span>{member.name}</span>
-                    <span className="builder-slot-x" aria-hidden="true">
-                      ×
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+        <TeamComposer
+          title="Team composer"
+          placeholder="e.g. Havoc Hypercarry"
+          submitLabel="Add team"
+          onSubmit={submit}
+        >
+          <div className="mode-field">
+            <span className="field-label tiny">Used for</span>
+            <ModePicker value={mode} onChange={setMode} />
           </div>
-
-          <div className="team-builder-row">
-            <label className="select-field">
-              <span className="field-label tiny">Team name</span>
-              <input
-                type="text"
-                value={name}
-                placeholder="e.g. Havoc Hypercarry"
-                onChange={(event) => setName(event.target.value)}
-              />
-            </label>
-
-            <div className="mode-field">
-              <span className="field-label tiny">Used for</span>
-              <ModePicker value={mode} onChange={setMode} />
-            </div>
-
-            <button
-              type="button"
-              className="primary-button"
-              onClick={submit}
-              disabled={!name.trim() || members.length === 0}
-            >
-              Add team ({members.length}/{MAX_TEAM_SIZE})
-            </button>
-          </div>
-
-          <div className="team-picker">
-            {characters.map((character) => {
-              const active = members.includes(character.id);
-              const disabled = !active && members.length >= MAX_TEAM_SIZE;
-              return (
-                <button
-                  key={character.id}
-                  type="button"
-                  className={active ? 'pick-chip active' : 'pick-chip'}
-                  disabled={disabled}
-                  aria-pressed={active}
-                  title={character.name}
-                  onClick={() => toggleMember(character.id)}
-                >
-                  <CharacterAvatar character={character} size="md" />
-                  <span className="pick-name">{character.name}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        </TeamComposer>
       </section>
     </main>
   );

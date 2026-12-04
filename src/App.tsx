@@ -9,11 +9,18 @@ import BannersView from './components/BannersView';
 import CharactersIndexView from './components/CharactersIndexView';
 import CharacterView from './components/CharacterView';
 import Roster from './components/Roster';
+import TeamsInProgressView from './components/TeamsInProgressView';
 import TeamsView from './components/TeamsView';
 import UpdateBanner from './components/UpdateBanner';
 import WeaponsView from './components/WeaponsView';
 
-type Tab = 'roster' | 'characters' | 'weapons' | 'teams' | 'banners';
+type Tab =
+  | 'roster'
+  | 'characters'
+  | 'weapons'
+  | 'teams'
+  | 'progress'
+  | 'banners';
 
 function OrbitalMark() {
   return (
@@ -182,6 +189,34 @@ function Shell() {
           </button>
           <button
             type="button"
+            className={tab === 'progress' ? 'tab active' : 'tab'}
+            aria-current={tab === 'progress' ? 'page' : undefined}
+            onClick={() => setTab('progress')}
+          >
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <circle
+                cx="8"
+                cy="8"
+                r="5.6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.35"
+              />
+              <circle
+                cx="8"
+                cy="8"
+                r="2.4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.35"
+              />
+              <circle cx="8" cy="8" r="0.9" fill="currentColor" />
+            </svg>
+            <span>Teams in Progress</span>
+            <span className="tab-pill">{state.goalTeams.length}</span>
+          </button>
+          <button
+            type="button"
             className={tab === 'banners' ? 'tab active' : 'tab'}
             aria-current={tab === 'banners' ? 'page' : undefined}
             onClick={() => setTab('banners')}
@@ -240,6 +275,7 @@ function Shell() {
           <WeaponsView onSelectCharacter={openCharacterBuild} />
         )}
         {tab === 'teams' && <TeamsView />}
+        {tab === 'progress' && <TeamsInProgressView />}
         {tab === 'banners' && <BannersView onOpenBuild={openCharacterBuild} />}
       </div>
 

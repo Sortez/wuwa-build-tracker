@@ -20,6 +20,7 @@ import type {
   AppState,
   Character,
   CharacterProgress,
+  GoalTeam,
   SkillProgress,
   Team,
   TeamMode,
@@ -40,6 +41,8 @@ interface AppContextValue {
   addTeam: (team: Team) => void;
   removeTeam: (id: string) => void;
   setTeamMode: (id: string, mode: TeamMode) => void;
+  addGoalTeam: (team: GoalTeam) => void;
+  removeGoalTeam: (id: string) => void;
   resetAll: () => void;
   /** Replaces all progress, e.g. when restoring a backup. */
   replaceAll: (next: AppState) => void;
@@ -169,7 +172,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
             team.id === id ? { ...team, mode } : team,
           ),
         })),
-      resetAll: () => setState(() => ({ version: 1, characters: {}, myTeams: [] })),
+      addGoalTeam: (team) =>
+        setState((current) => ({
+          ...current,
+          goalTeams: [...current.goalTeams, team],
+        })),
+      removeGoalTeam: (id) =>
+        setState((current) => ({
+          ...current,
+          goalTeams: current.goalTeams.filter((team) => team.id !== id),
+        })),
+      resetAll: () => setState(() => emptyState()),
       replaceAll: (next) => setState(() => seedState(next)),
     };
   }, [state]);

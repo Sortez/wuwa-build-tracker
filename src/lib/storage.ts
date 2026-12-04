@@ -114,7 +114,7 @@ function applyRecommended(
 }
 
 export function emptyState(): AppState {
-  return { version: 1, characters: {}, myTeams: [] };
+  return { version: 1, characters: {}, myTeams: [], goalTeams: [] };
 }
 
 function normalize(parsed: Partial<AppState> | null | undefined): AppState {
@@ -123,6 +123,7 @@ function normalize(parsed: Partial<AppState> | null | undefined): AppState {
     version: 1,
     characters: parsed.characters ?? {},
     myTeams: parsed.myTeams ?? [],
+    goalTeams: Array.isArray(parsed.goalTeams) ? parsed.goalTeams : [],
   };
 }
 
@@ -185,7 +186,11 @@ export async function loadState(): Promise<AppState> {
   if (stored) return normalize(stored);
 
   const legacy = readLocalStorageState();
-  if (Object.keys(legacy.characters).length > 0 || legacy.myTeams.length > 0) {
+  if (
+    Object.keys(legacy.characters).length > 0 ||
+    legacy.myTeams.length > 0 ||
+    legacy.goalTeams.length > 0
+  ) {
     await writeDesktopState(legacy);
   }
   return legacy;
