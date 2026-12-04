@@ -5,6 +5,7 @@ import { elementClass } from '../lib/format';
 import type { Banner, Character } from '../types';
 import CharacterAvatar from './CharacterAvatar';
 import OwnedToggle from './OwnedToggle';
+import { CharacterTierBadges } from './TeamParts';
 import WeaponIcon from './WeaponIcon';
 
 interface Props {
@@ -40,6 +41,94 @@ function resolve(ids: string[]): Character[] {
   return ids
     .map((id) => charactersById.get(id))
     .filter((character): character is Character => Boolean(character));
+}
+
+/**
+ * The Resonators stage backdrop (dot field, diagonal slash, orbit rings and
+ * wave in the element colour) laid out for an upright card.
+ */
+function BannerBackdrop({ element }: { element: string }) {
+  return (
+    <>
+      <div className="stage-field" aria-hidden="true" />
+      <svg
+        className="stage-geometry banner-geometry"
+        viewBox="0 0 400 640"
+        preserveAspectRatio="xMidYMin slice"
+        fill="none"
+        aria-hidden="true"
+      >
+        <g className="stage-slash-group">
+          <polygon
+            className="stage-slash-plane"
+            points="262,0 400,0 400,640 82,640"
+          />
+          <polygon
+            className="stage-slash-band"
+            points="244,0 253,0 73,640 64,640"
+          />
+          <line
+            className="stage-slash-edge"
+            x1="262"
+            y1="0"
+            x2="82"
+            y2="640"
+            strokeWidth="1.75"
+          />
+          <line
+            className="stage-slash-edge-sub"
+            x1="232"
+            y1="0"
+            x2="52"
+            y2="640"
+            strokeWidth="1"
+          />
+        </g>
+        <g className="stage-motif-rings">
+          <circle
+            cx="210"
+            cy="230"
+            r="168"
+            stroke="currentColor"
+            strokeOpacity="0.16"
+            strokeWidth="1"
+            strokeDasharray="3 7"
+          />
+          <circle
+            cx="210"
+            cy="230"
+            r="120"
+            stroke="currentColor"
+            strokeOpacity="0.24"
+            strokeWidth="1.2"
+          />
+          <ellipse
+            cx="210"
+            cy="230"
+            rx="214"
+            ry="70"
+            transform="rotate(-22 210 230)"
+            stroke="currentColor"
+            strokeOpacity="0.34"
+            strokeWidth="1.35"
+          />
+          <circle cx="372" cy="150" r="3.5" fill="currentColor" fillOpacity="0.8" />
+          <circle cx="54" cy="318" r="2.5" fill="currentColor" fillOpacity="0.55" />
+        </g>
+        <path
+          className="stage-motif-wave"
+          d="M0 424 C 48 424, 68 392, 116 392 C 164 392, 180 446, 232 446 C 284 446, 300 378, 352 378 C 374 378, 390 386, 400 390"
+          stroke="currentColor"
+          strokeOpacity="0.26"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+      </svg>
+      <div className="banner-watermark" aria-hidden="true">
+        {element}
+      </div>
+    </>
+  );
 }
 
 /**
@@ -79,6 +168,7 @@ function FeaturedBanner({
         banner.isNew ? ' is-new' : ''
       }`}
     >
+      <BannerBackdrop element={character.element} />
       <BannerArt character={character} />
       <div className="banner-copy">
         <h3 className="banner-title">{character.name}</h3>
@@ -88,6 +178,10 @@ function FeaturedBanner({
           <span>{character.weaponType}</span>
         </p>
         <p className="banner-name">{banner.name}</p>
+        <div className="banner-tiers">
+          <span className="banner-tiers-label">Best team tier</span>
+          <CharacterTierBadges characterId={character.id} />
+        </div>
         <div className="banner-actions">
           <button
             type="button"
@@ -153,6 +247,7 @@ function SelectorBanner({
                 <span className="banner-element">{character.element}</span>
                 <span>{character.weaponType}</span>
               </span>
+              <CharacterTierBadges characterId={character.id} />
             </div>
             <OwnedToggle character={character} variant="compact" />
           </article>

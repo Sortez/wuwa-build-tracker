@@ -3093,7 +3093,9 @@ button:active:not(:disabled) {
 
 .banner-heroes {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Limited banners sit side by side as portrait cards, like the Reverbs
+     tiles, so any count fills one row. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: 16px;
   flex: none;
 }
@@ -3103,34 +3105,45 @@ button:active:not(:disabled) {
   isolation: isolate;
   display: flex;
   align-items: flex-end;
-  min-height: 320px;
+  min-height: clamp(520px, 68vh, 660px);
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--el-color, var(--accent)) 35%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--el-color, var(--accent)) 28%, var(--border));
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(
-      ellipse 60% 85% at 72% 38%,
-      color-mix(in srgb, var(--el-color, var(--accent)) 42%, transparent),
-      transparent 70%
-    ),
-    linear-gradient(
-      125deg,
-      color-mix(in srgb, var(--el-color, var(--accent)) 16%, #0c0a14) 0%,
-      #09070f 75%
-    );
+  background: var(--bg-elev);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--el-color, var(--accent)) 36%, rgba(255, 255, 255, 0.08)),
+    0 20px 44px -26px rgba(4, 2, 10, 0.9);
 }
 
-.banner-hero.is-new {
-  grid-column: 1 / -1;
-  min-height: 400px;
+/* Same backdrop as the Resonators stage (.stage-field, .stage-geometry);
+   only the element word sits differently on the upright card. */
+.banner-watermark {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: -2;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-hero);
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--el-color, var(--accent)) 22%, transparent);
 }
 
+/* The figure is centred on the card and sized from its height, so the framing
+   holds at any card width. */
 .banner-art {
   position: absolute;
   z-index: -2;
-  top: -12%;
-  right: -14%;
-  height: 190%;
+  top: -3%;
+  left: 50%;
+  translate: -50% 0;
+  height: 150%;
   width: auto;
   max-width: none;
   pointer-events: none;
@@ -3138,18 +3151,9 @@ button:active:not(:disabled) {
   transition: transform 400ms ease;
 }
 
-.banner-hero.is-new .banner-art {
-  top: -20%;
-  right: -2%;
-  height: 245%;
-}
-
-.banner-art.is-fallback,
-.banner-hero.is-new .banner-art.is-fallback {
-  top: auto;
-  bottom: 0;
-  right: 4%;
-  height: 100%;
+.banner-art.is-fallback {
+  top: 0;
+  height: 62%;
 }
 
 .banner-hero:hover .banner-art,
@@ -3162,9 +3166,9 @@ button:active:not(:disabled) {
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  max-width: 58%;
+  flex: 1;
   min-width: 0;
-  margin: 20px;
+  margin: 12px;
   padding: 20px 22px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -3181,7 +3185,7 @@ button:active:not(:disabled) {
 .banner-title {
   margin: 0;
   font-family: var(--font-hero);
-  font-size: 56px;
+  font-size: 48px;
   font-weight: 900;
   line-height: 0.9;
   text-transform: uppercase;
@@ -3189,10 +3193,6 @@ button:active:not(:disabled) {
   color: var(--text);
   overflow-wrap: break-word;
   min-width: 0;
-}
-
-.banner-hero.is-new .banner-title {
-  font-size: 80px;
 }
 
 .banner-meta {
@@ -3211,6 +3211,51 @@ button:active:not(:disabled) {
 .banner-new {
   color: var(--accent-2);
   font-weight: 600;
+}
+
+.banner-tiers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 2px;
+}
+
+.banner-tiers-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.character-tiers {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.character-tiers .tier-badge {
+  gap: 5px;
+  font-size: 17px;
+}
+
+.character-tiers .tier-badge-mode {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.character-tiers.is-unrated {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.banner-tile-copy .character-tiers {
+  margin-top: 4px;
+}
+
+.banner-tile-copy .character-tiers .tier-badge {
+  font-size: 15px;
 }
 
 .banner-actions {
@@ -3382,24 +3427,12 @@ button.banner-four-star:hover {
 }
 
 @media (max-width: 900px) {
-  .banner-heroes {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .banner-copy {
-    max-width: 70%;
     padding: 18px;
   }
 
-  .banner-hero.is-new .banner-title {
-    font-size: 52px;
-  }
-
-  .banner-hero .banner-art,
-  .banner-hero.is-new .banner-art {
-    top: -12%;
-    right: -30%;
-    height: 190%;
+  .banner-hero {
+    min-height: 560px;
   }
 }
 

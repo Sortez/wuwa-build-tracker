@@ -1,13 +1,13 @@
-import { charactersById } from '../data';
+import { charactersById, recommendedTeams } from '../data';
 import { useApp } from '../state';
 import type { TeamMode } from '../types';
 import CharacterAvatar from './CharacterAvatar';
 
 export const MAX_TEAM_SIZE = 3;
 
-export const MODE_META: Record<TeamMode, { label: string }> = {
-  tower: { label: 'Tower of Adversity' },
-  wastes: { label: 'Whimpering Wastes' },
+export const MODE_META: Record<TeamMode, { label: string; short: string }> = {
+  tower: { label: 'Tower of Adversity', short: 'ToA' },
+  wastes: { label: 'Whimpering Wastes', short: 'WW' },
 };
 
 /** Prydwen rating (5-11) to tier label, highest first. */
@@ -25,6 +25,48 @@ export const tierKey = (label: string) => label.toLowerCase().replace('.', '-');
 
 export function ratingTier(rating: number): string | null {
   return TIERS.find((tier) => tier.rating === rating)?.label ?? null;
+}
+
+/**
+ * A character's best Prydwen team rating per mode: the highest-rated
+ * recommended team they appear in (1 = not listed for that mode).
+ */
+export function bestTeamRatings(characterId: string): Record<TeamMode, number> {
+  const best: Record<TeamMode, number> = { tower: 1, wastes: 1 };
+  for (const team of recommendedTeams) {
+    if (!team.characterIds.includes(characterId)) continue;
+    best.tower = Math.max(best.tower, team.ratings.tower);
+    best.wastes = Math.max(best.wastes, team.ratings.wastes);
+  }
+  return best;
+}
+
+/** Tower and Wastes tier letters for a character, from their best team. */
+export function CharacterTierBadges({ characterId }: { characterId: string }) {
+  const ratings = bestTeamRatings(characterId);
+  const modes = (Object.keys(MODE_META) as TeamMode[])
+    .map((mode) => ({ mode, tier: ratingTier(ratings[mode]) }))
+    .filter((entry): entry is { mode: TeamMode; tier: string } =>
+      Boolean(entry.tier),
+    );
+  if (modes.length === 0) {
+    return <span className="character-tiers is-unrated">Not rated</span>;
+  }
+  return (
+    <span className="character-tiers">
+      {modes.map(({ mode, tier }) => (
+        <span
+          key={mode}
+          className={`tier-badge tier-${tierKey(tier)}`}
+          title={`${MODE_META[mode].label}: best team is ${tier} tier (Prydwen)`}
+        >
+          <ModeIcon mode={mode} />
+          <span className="tier-badge-mode">{MODE_META[mode].short}</span>
+          {tier}
+        </span>
+      ))}
+    </span>
+  );
 }
 
 export function ReadyBadge() {
