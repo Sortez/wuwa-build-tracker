@@ -10,8 +10,10 @@ A build planner for **Wuthering Waves** as a Windows desktop app. Track your res
 - **Character Index** — Filter resonators by element, weapon type, or rarity and read complete **Skills** and **Resonance Chain (S1–S6)** descriptions.
 - **Weapon Index** — Search and filter 125 weapons by category (`Broadblade`, `Sword`, `Pistols`, `Gauntlets`, `Rectifier`) and rarity, with Lv. 90 base stats, passives, and recommended users.
 - **Teams & Tier List** — Browse recommended lineups rated from **Z** to **E** for *Tower of Adversity* and *Whimpering Wastes*, or compose and save your own teams.
+- **Teams in Progress** — See which characters you are missing to complete your premium teams, aswell as setting up own team goals to keep track.
+- **Banners** — Keep track on which banners are live and for how long.
 
-Recommended builds and teams are based on [Prydwen](https://www.prydwen.gg/wuthering-waves/) (up to Version 3.7).
+Recommended builds and teams are based on [Prydwen](https://www.prydwen.gg/wuthering-waves/) (up to Version 3.8).
 
 ## Download & installation
 
