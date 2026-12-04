@@ -2,7 +2,7 @@
 
 A build planner for **Wuthering Waves** as a Windows desktop app. Track your resonator builds, browse recommended weapons (with Lv. 90 main stats and a budget 4-star option), Echo sets, team lineups (`Z`–`E` tier list), and full character skills & Resonance Chain sequences—all locally on your PC.
 
-![WuWa Build Tracker – Suoming selected in the Resonators tab](docs/preview.png)
+![WuWa Build Tracker – Suoming selected in the Resonators tab](docs/preview-v0.8.png)
 
 ## Features
 
