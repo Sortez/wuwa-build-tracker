@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { characters } from '../data';
 import { elementClass } from '../lib/format';
+import { useSidebarCollapsed } from '../lib/sidebar';
 import { useApp } from '../state';
 import type { ElementName } from '../types';
 import CharacterAvatar from './CharacterAvatar';
 import ElementIcon from './ElementIcon';
 import OwnedToggle from './OwnedToggle';
+import RosterRail, { CollapseButton } from './RosterRail';
 
 type OwnedFilter = 'all' | 'owned' | 'missing';
 
@@ -34,6 +36,7 @@ export default function Roster({ selectedId, onSelect }: Props) {
   const [element, setElement] = useState<'all' | ElementName>('all');
   const [ownedFilter, setOwnedFilter] = useState<OwnedFilter>('all');
   const { ownedIds } = useApp();
+  const collapsed = useSidebarCollapsed();
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -56,6 +59,17 @@ export default function Roster({ selectedId, onSelect }: Props) {
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [query, element, ownedFilter, ownedIds]);
 
+  if (collapsed) {
+    return (
+      <RosterRail
+        label="resonator list"
+        characters={filtered}
+        selectedId={selectedId}
+        onSelect={onSelect}
+      />
+    );
+  }
+
   return (
     <aside className="roster">
       <div className="roster-head">
@@ -63,8 +77,11 @@ export default function Roster({ selectedId, onSelect }: Props) {
           Resonators
           <span className="roster-count">{filtered.length}</span>
         </h2>
-        <span className="roster-owned-count">
-          {ownedIds.size}/{characters.length} owned
+        <span className="roster-head-end">
+          <span className="roster-owned-count">
+            {ownedIds.size}/{characters.length} owned
+          </span>
+          <CollapseButton label="resonator list" />
         </span>
       </div>
 

@@ -51,40 +51,40 @@ typography:
     letterSpacing: "0.01em"
   numeral:
     fontFamily: "'Big Shoulders Display', 'DM Sans', sans-serif"
-    fontSize: "34px"
+    fontSize: "42px"
     fontWeight: 800
     lineHeight: 1
   dock-value:
     fontFamily: "'Big Shoulders Display', 'DM Sans', sans-serif"
-    fontSize: "22px"
+    fontSize: "26px"
     fontWeight: 700
     lineHeight: 1.05
     letterSpacing: "0.01em"
   brand:
     fontFamily: "'Big Shoulders Display', 'DM Sans', sans-serif"
-    fontSize: "24px"
+    fontSize: "30px"
     fontWeight: 900
     lineHeight: 1
     letterSpacing: "0.04em"
   title:
     fontFamily: "'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif"
-    fontSize: "16px"
+    fontSize: "21px"
     fontWeight: 600
     letterSpacing: "-0.01em"
   body:
     fontFamily: "'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif"
-    fontSize: "14px"
+    fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
     fontFeature: "tnum"
   label:
     fontFamily: "'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif"
-    fontSize: "12px"
+    fontSize: "13px"
     fontWeight: 600
     letterSpacing: "0.08em"
   mono:
     fontFamily: "'JetBrains Mono', ui-monospace, monospace"
-    fontSize: "11px"
+    fontSize: "12px"
     fontWeight: 500
 rounded:
   sm: "8px"
@@ -105,8 +105,8 @@ components:
     textColor: "{colors.dusk-lilac}"
     typography: "{typography.title}"
     rounded: "{rounded.pill}"
-    padding: "7px 12px"
-    height: "36px"
+    padding: "8px 16px"
+    height: "42px"
   tab-active:
     backgroundColor: "{colors.bone}"
     textColor: "{colors.ink}"
@@ -233,13 +233,13 @@ A near-black violet ground with bone text and a single cool lilac accent; every 
 ### Hierarchy
 - **Display** (900, clamp(64px, 14cqi, 150px), 0.86, uppercase): the selected character's name on the stage, sized to the stage's inline-size container; it wraps only at spaces, never inside a word. Names over 9 characters (`data-long`) drop to clamp(52px, 9.5cqi, 108px).
 - **Headline** (900, 56px, 0.9, uppercase): banner titles (80px for the new-character hero, 52px under 900px) and the Character Index header name (clamp(40px, 4vw, 56px), 0.92).
-- **Numeral** (800, 34px, 1): the dock's substat figure (28px below 1180px); tier rail letters use the same size at 900.
-- **Dock Value** (700, 22px, 1.05, uppercase, 2-line clamp): weapon and Echo set names in the dock; 16px below 1180px. Tier badges inside the dock use the display face at 16px.
+- **Numeral** (800, 42px, 1): the dock's substat figure (28px below 1180px); tier rail letters use the same size at 900.
+- **Dock Value** (700, 26px, 1.05, uppercase, 2-line clamp): weapon and Echo set names in the dock; 16px below 1180px. Tier badges inside the dock use the display face at 16px.
 - **Brand** (900, 24px, 0.04em, uppercase): the app name in the top bar.
-- **Title** (600, 16px, -0.01em): panel titles; card headings run 14 to 15px at 600.
-- **Body** (400, 14px, 1.5): base text. Secondary text steps to 13px and 12px; kit descriptions sit at 12.5px with 1.58 line height.
-- **Label** (600, 12px, 0.08em, uppercase): the dock card labels (Weapon, Echo set, Substat goals, Best team). Form field labels use 12px 600 without case or tracking change.
-- **Mono** (500, 11px): counts in tabs and panel heads, cost pills, rank badges, values inside dock metadata.
+- **Title** (600, 21px, -0.01em): panel titles; card headings run 15 to 17px at 600, Teams tab card names 27px in the display face.
+- **Body** (400, 15px, 1.5): base text. Secondary text steps to 14px and 13px; kit descriptions sit at 13.5px with 1.58 line height. Sizes were raised one step on 2026-12-04 because segments read too small on large windows.
+- **Label** (600, 13px, 0.08em, uppercase): the dock card labels (Weapon, Echo set, Substat goals, Best team). Form field labels use 13px 600 without case or tracking change.
+- **Mono** (500, 12px): counts in tabs and panel heads, cost pills, rank badges, values inside dock metadata.
 
 ### Named Rules
 **The Poster Face Rule.** Big Shoulders Display is for proper names, figures and tier letters, always uppercase. Sentences, labels and controls stay in DM Sans.
@@ -248,9 +248,9 @@ A near-black violet ground with bone text and a single cool lilac accent; every 
 
 ## Layout
 
-A fixed-height desktop shell: a max-width 1580px column with 16px top and 24px side padding, a top bar (brand, pill tabs, Export/Import, then Reset set 16px apart), a main area that fills the window, and a one-line footer carrying the version and the unofficial-fan-project disclaimer. Inner views scroll; the window does not.
+A fixed-height desktop shell spanning the full window width with 18px top and 28px side padding, a top bar (brand, pill tabs, Export/Import, then Reset set 16px apart; below 1700px the tabs take their own row), a main area that fills the window, and a one-line footer carrying the version and the unofficial-fan-project disclaimer. Inner views scroll; the window does not.
 
-The Resonators tab is a two-column grid: a 312px portrait panel (search, element filter row, Owned/Missing segmented filter, then a 3-column grid of portrait tiles at a 374:440 ratio) and the character view, 18px apart. The stage is an inline-size container at least 500px tall (560px when it holds the fallback frame, above 1180px only) with 28px padding, a title area top-left (max 60% width), the Owned toggle top-right, and the dock across the bottom in four columns weighted 1 : 1 : 0.8 : 1.25 with 12px gaps.
+The Resonators tab is a two-column grid: a 344px portrait panel (search, element filter row, Owned/Missing segmented filter, then a 3-column grid of portrait tiles at a 374:440 ratio) and the character view, 20px apart. The panel collapses to an 84px portrait rail (expand button over a scrolling column of 54px portraits, owned full colour, missing dimmed, selected ringed in the element colour); the choice is shared with the Character Index and remembered per device. The stage is an inline-size container at least 500px tall (560px when it holds the fallback frame, above 1180px only) with 28px padding, a title area top-left (max 60% width), the Owned toggle top-right, and the dock across the bottom in four columns weighted 1 : 1 : 0.8 : 1.25 with 12px gaps.
 
 Spacing runs on a 4px base: 4, 8, 12, 16, 20, 24 and 28px, with 12 and 16 doing most of the work between cards and sections.
 

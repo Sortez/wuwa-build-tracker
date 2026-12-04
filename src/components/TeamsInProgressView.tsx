@@ -88,7 +88,6 @@ function FocusCard({
       <header className="focus-card-head">
         <CharacterAvatar character={character} size="lg" />
         <div className="focus-card-title">
-          <span className="focus-kicker">Pull next</span>
           <h3>{character.name}</h3>
           <span className="muted small">
             Completes {count} premium {count === 1 ? 'team' : 'teams'}

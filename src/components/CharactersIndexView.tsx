@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { characters } from '../data';
 import { elementClass, rarityClass, stars } from '../lib/format';
+import { useSidebarCollapsed } from '../lib/sidebar';
 import type { ElementName, WeaponTypeName } from '../types';
 import CharacterAvatar from './CharacterAvatar';
 import ElementIcon from './ElementIcon';
 import CharacterKitSection from './CharacterKitSection';
 import CharacterStage from './CharacterStage';
+import RosterRail, { CollapseButton } from './RosterRail';
 
 interface Props {
   onOpenBuild: (id: string) => void;
@@ -38,6 +40,7 @@ export default function CharactersIndexView({ onOpenBuild }: Props) {
   const [element, setElement] = useState<'all' | ElementName>('all');
   const [weaponType, setWeaponType] = useState<'all' | WeaponTypeName>('all');
   const [rarity, setRarity] = useState<RarityFilter>('all');
+  const collapsed = useSidebarCollapsed();
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -70,14 +73,25 @@ export default function CharactersIndexView({ onOpenBuild }: Props) {
         selected ? ` has-stage ${elementClass(selected.element)}` : ''
       }`}
     >
+      {collapsed ? (
+        <RosterRail
+          label="character list"
+          characters={filtered}
+          selectedId={selected?.id ?? ''}
+          onSelect={setSelectedId}
+        />
+      ) : (
       <aside className="roster">
         <div className="roster-head">
           <h2 className="panel-title">
             Character Index
             <span className="roster-count">{filtered.length}</span>
           </h2>
-          <span className="roster-owned-count">
-            {characters.length} total
+          <span className="roster-head-end">
+            <span className="roster-owned-count">
+              {characters.length} total
+            </span>
+            <CollapseButton label="character list" />
           </span>
         </div>
 
@@ -241,6 +255,7 @@ export default function CharactersIndexView({ onOpenBuild }: Props) {
           )}
         </div>
       </aside>
+      )}
 
       {selected && (
         <main className="character-view" id="main">
